@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "Recipient response to a badge award, written in the recipient's own repository. Consumers should count only a response written by the award's subject (for a record subject, the account whose repository holds the record). If the subject wrote several responses to one award, the latest by createdAt is its answer.",
+      "description": "Recipient response to a badge award, written in the recipient's own repository. Consumers should count only a response written by the award's subject (for a record subject, the account whose repository holds the record). Among all the subject's responses to an award's uri, whichever version each names, the one with the latest createdAt (ties: the greater record key) is its answer. To change the answer, write a new response.",
       "key": "tid",
       "record": {
         "type": "object",

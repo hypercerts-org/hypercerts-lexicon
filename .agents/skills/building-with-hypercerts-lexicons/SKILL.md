@@ -672,21 +672,27 @@ subject, an account DID, is a member of the issuing account; `affiliation` is
 a looser association. The account publishes the definition and its awards
 itself, and lists its own DID in `allowedIssuers`.
 
-- **Issuer.** The lexicon only declares `allowedIssuers`. An omitted list
-  means anyone may issue the badge; an empty list means no one may. Accept a
-  membership award only if its author is the definition's author (the account
-  in the award's `badge.uri`) and, when `allowedIssuers` is present, is listed
-  in it.
+- **Issuer.** The lexicon only declares `allowedIssuers`. Accept a membership
+  award only if its author is the definition's author (the account in the
+  award's `badge.uri`) and, when `allowedIssuers` is present, is listed in it.
+  For a membership badge, a present `allowedIssuers` list, even an empty one,
+  is authoritative: an empty list means no one may issue it; an omitted list
+  means anyone may, subject to the author check. This documents membership
+  only; other badge types are unchanged.
 - **Role.** An award's `note` may carry the member's role, as display text
   only: it grants no permissions.
 - **End.** Set `validUntil` to end a membership and keep the record of it.
   Delete the award only to withdraw it entirely.
 - **Consent.** Consent is an `app.certified.badge.response` in the member's
   own repo. Find responses by the award's `uri` and count only those authored
-  by the award's subject. The subject's latest response by `createdAt` is its
-  answer, and only `response: "accepted"` is consent. Ending the membership
-  or changing the role edits the award, so its `cid` no longer matches the
-  response's `badgeAward.cid`; neither edit needs a new response.
+  by the award's subject. Whichever award version each names, the one with
+  the latest `createdAt` (ties: the greater record key) is the answer, and
+  only `response: "accepted"` is consent. Ending the membership or changing
+  the role edits the award, so its `cid` no longer matches the response's
+  `badgeAward.cid`; neither edit needs a new response. An accepted response
+  is consent to membership of that issuer, not to a particular role text: the
+  issuer can change the `note` later, and the member's recourse is a new
+  `rejected` response.
 - **Display.** Show a membership as the member's only after they have
   accepted it. Any account can publish its own membership definition and
   award it to anyone; the issuer rule does not stop that.

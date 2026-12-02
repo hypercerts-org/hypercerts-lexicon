@@ -12,7 +12,7 @@
         "properties": {
           "badgeType": {
             "type": "string",
-            "description": "Category of the badge. Use `membership` when an award's subject, an account DID, is a member of the issuing account; `affiliation` is a looser association. A membership definition and its awards are published by the same account, which lists its own DID in allowedIssuers. Consumers should accept a membership award only if its author is the definition's author and, when allowedIssuers is present (even empty), is listed in it. Values beyond the known set are permitted.",
+            "description": "Category of the badge. Use `membership` when an award's subject, an account DID, is a member of the issuing account; `affiliation` is a looser association. A membership definition and its awards are published by the same account, which lists its own DID in allowedIssuers. Consumers should accept a membership award only if its author is the definition's author and, when allowedIssuers is present (even empty), is listed in it. Show a membership only after its subject has accepted it with an app.certified.badge.response; any account can award its own membership badge to anyone. Values beyond the known set are permitted.",
             "knownValues": [
               "endorsement",
               "verification",
@@ -48,7 +48,7 @@
           },
           "allowedIssuers": {
             "type": "array",
-            "description": "Optional allowlist of DIDs allowed to issue this badge. An omitted list means anyone may issue it; an empty list means no one may. The lexicon only declares the list: consumers should ignore awards from accounts not on it.",
+            "description": "Optional allowlist of DIDs allowed to issue this badge. If omitted, anyone may issue it. The lexicon only declares the list; consumers should enforce it. For a membership badge, a present list, even an empty one, is authoritative: an empty list means no one may issue it. This documents membership only; other badge types are unchanged.",
             "maxLength": 100,
             "items": {
               "type": "ref",
