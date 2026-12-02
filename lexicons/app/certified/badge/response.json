@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "Recipient response to a badge award.",
+      "description": "Recipient response to a badge award, written in the recipient's own repository. Consumers should count only a response written by the award's subject (for a record subject, the account that holds the record).",
       "key": "tid",
       "record": {
         "type": "object",
@@ -13,7 +13,7 @@
           "badgeAward": {
             "type": "ref",
             "ref": "com.atproto.repo.strongRef",
-            "description": "Strong reference to the badge award being responded to. The record referenced must conform with the lexicon app.certified.badge.award."
+            "description": "Strong reference to the badge award being responded to. The record referenced must conform with the lexicon app.certified.badge.award. Match it to the award by uri, not cid: the issuer may edit the award (e.g. to set validUntil), which changes its cid."
           },
           "response": {
             "type": "string",

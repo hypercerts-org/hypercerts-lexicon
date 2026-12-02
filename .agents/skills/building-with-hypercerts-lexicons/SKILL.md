@@ -667,13 +667,22 @@ comment.
 
 ### Membership badges
 
-A badge definition with `badgeType: "membership"` says that each award's
-subject is a listed member of the issuing account. The account publishes the
-definition and its awards itself, and lists its own DID in `allowedIssuers`.
-The lexicon only declares `allowedIssuers`, so consumers should ignore awards
-from accounts not on it. An award's `note` may carry the member's role, as
-display text only: it grants no permissions. Set the award's `validUntil` to
-end the membership.
+A badge definition with `badgeType: "membership"` says that an award's
+subject is a listed member of the issuing account; `affiliation` is a looser
+association. The account publishes the definition and its awards itself, and
+lists its own DID in `allowedIssuers`.
+
+- **Issuer.** The lexicon only declares `allowedIssuers`, and an omitted list
+  means anyone may issue. Accept a membership award only if its author is the
+  definition's author (the account in the award's `badge.uri`) and, when
+  `allowedIssuers` is present, is listed in it.
+- **Role.** An award's `note` may carry the member's role, as display text
+  only: it grants no permissions.
+- **End.** Set the award's `validUntil` to end the membership.
+- **Consent.** Consent is an `app.certified.badge.response` in the member's
+  own repo. Count only a response authored by the award's subject, and match
+  `badgeAward` by its `uri`, not its `cid`: ending a membership or changing a
+  role edits the award, which changes its `cid`.
 
 ### Recording a Funding Receipt
 
@@ -984,7 +993,11 @@ References between records use AT Protocol's `strongRef` type — a
 - `uri` is an `at://` URI pointing to the record
 - `cid` is the Content Identifier (hash) of the referenced version
 
-This ensures immutable, verifiable links between records.
+This ensures immutable, verifiable links between records. A drifted `cid`
+records that the target changed; it does not make the reference invalid.
+Where the target is expected to change, match by `uri`: a badge award gains
+`validUntil` when a membership ends, so a response matches its award by
+`uri`, not `cid`.
 
 ### Record Keys
 

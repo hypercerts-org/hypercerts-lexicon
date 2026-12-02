@@ -12,7 +12,7 @@
         "properties": {
           "badgeType": {
             "type": "string",
-            "description": "Category of the badge. Use `membership` when the subject is a listed member of the issuing account: the account publishes the definition and its awards itself, and lists its own DID in allowedIssuers. Values beyond the known set are permitted.",
+            "description": "Category of the badge. Use `membership` when an award's subject is a listed member of the issuing account; `affiliation` is a looser association. A membership definition and its awards are published by the same account, which lists its own DID in allowedIssuers. Consumers should accept a membership award only if its author is the definition's author and, when allowedIssuers is present, is listed in it. Values beyond the known set are permitted.",
             "knownValues": [
               "endorsement",
               "verification",
