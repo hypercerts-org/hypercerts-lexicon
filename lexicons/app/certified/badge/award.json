@@ -22,7 +22,7 @@
           },
           "note": {
             "type": "string",
-            "description": "Optional statement explaining the reason for this badge award.",
+            "description": "Optional statement explaining the reason for this badge award. For a membership badge it may carry the member's role (e.g. 'Treasurer'), as display text only: it grants no permissions.",
             "maxLength": 500
           },
           "url": {
@@ -39,7 +39,7 @@
           "validUntil": {
             "type": "string",
             "format": "datetime",
-            "description": "When the badge stops applying, e.g. when a certification lapses or a verification needs renewal. Must not be earlier than validFrom. If omitted, the badge has no end date. After this time the award is expired: still a true historical statement ('was certified until \u2026'), and clients should present it as such. Expiry is not revocation; to revoke an award, the issuer deletes the record. For date-only values, use midnight UTC; consumers should treat only the date portion as canonical."
+            "description": "When the badge stops applying, e.g. when a certification lapses or a verification needs renewal. Must not be earlier than validFrom. If omitted, the badge has no end date. After this time the award is expired: still a true historical statement ('was certified until \u2026'), and clients should present it as such. For a membership badge, set validUntil to end the membership. Expiry is not revocation; to revoke an award, the issuer deletes the record. For date-only values, use midnight UTC; consumers should treat only the date portion as canonical."
           },
           "createdAt": {
             "type": "string",

@@ -12,13 +12,14 @@
         "properties": {
           "badgeType": {
             "type": "string",
-            "description": "Category of the badge. Values beyond the known set are permitted.",
+            "description": "Category of the badge. Use `membership` when the subject is a listed member of the issuing account: the account publishes the definition and its awards itself, and lists its own DID in allowedIssuers. Values beyond the known set are permitted.",
             "knownValues": [
               "endorsement",
               "verification",
               "participation",
               "certification",
               "affiliation",
+              "membership",
               "recognition"
             ],
             "maxLength": 100
@@ -47,7 +48,7 @@
           },
           "allowedIssuers": {
             "type": "array",
-            "description": "Optional allowlist of DIDs allowed to issue this badge. If omitted, anyone may issue it.",
+            "description": "Optional allowlist of DIDs allowed to issue this badge. If omitted, anyone may issue it. The lexicon only declares the list: consumers should ignore awards from accounts not on it.",
             "maxLength": 100,
             "items": {
               "type": "ref",

@@ -807,6 +807,16 @@ A comment is an attachment with `contentType: "comment"` whose `subjects`
 point at the record it comments on: an update, an activity, or another
 comment.
 
+### Membership badges
+
+A badge definition with `badgeType: "membership"` says that each award's
+subject is a listed member of the issuing account. The account publishes the
+definition and its awards itself, and lists its own DID in `allowedIssuers`.
+The lexicon only declares `allowedIssuers`, so consumers should ignore awards
+from accounts not on it. An award's `note` may carry the member's role, as
+display text only: it grants no permissions. Set the award's `validUntil` to
+end the membership.
+
 ### Cryptographic Signatures
 
 All record lexicons support optional cryptographic signatures via the `signatures` property. Each signature's `$type` says what it attests:
