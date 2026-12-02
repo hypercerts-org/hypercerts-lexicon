@@ -668,21 +668,28 @@ comment.
 ### Membership badges
 
 A badge definition with `badgeType: "membership"` says that an award's
-subject is a listed member of the issuing account; `affiliation` is a looser
-association. The account publishes the definition and its awards itself, and
-lists its own DID in `allowedIssuers`.
+subject, an account DID, is a member of the issuing account; `affiliation` is
+a looser association. The account publishes the definition and its awards
+itself, and lists its own DID in `allowedIssuers`.
 
-- **Issuer.** The lexicon only declares `allowedIssuers`, and an omitted list
-  means anyone may issue. Accept a membership award only if its author is the
-  definition's author (the account in the award's `badge.uri`) and, when
-  `allowedIssuers` is present, is listed in it.
+- **Issuer.** The lexicon only declares `allowedIssuers`. An omitted list
+  means anyone may issue the badge; an empty list means no one may. Accept a
+  membership award only if its author is the definition's author (the account
+  in the award's `badge.uri`) and, when `allowedIssuers` is present, is listed
+  in it.
 - **Role.** An award's `note` may carry the member's role, as display text
   only: it grants no permissions.
-- **End.** Set the award's `validUntil` to end the membership.
+- **End.** Set `validUntil` to end a membership and keep the record of it.
+  Delete the award only to withdraw it entirely.
 - **Consent.** Consent is an `app.certified.badge.response` in the member's
-  own repo. Count only a response authored by the award's subject, and match
-  `badgeAward` by its `uri`, not its `cid`: ending a membership or changing a
-  role edits the award, which changes its `cid`.
+  own repo. Find responses by the award's `uri` and count only those authored
+  by the award's subject. The subject's latest response by `createdAt` is its
+  answer, and only `response: "accepted"` is consent. Ending the membership
+  or changing the role edits the award, so its `cid` no longer matches the
+  response's `badgeAward.cid`; neither edit needs a new response.
+- **Display.** Show a membership as the member's only after they have
+  accepted it. Any account can publish its own membership definition and
+  award it to anyone; the issuer rule does not stop that.
 
 ### Recording a Funding Receipt
 
@@ -993,11 +1000,13 @@ References between records use AT Protocol's `strongRef` type — a
 - `uri` is an `at://` URI pointing to the record
 - `cid` is the Content Identifier (hash) of the referenced version
 
-This ensures immutable, verifiable links between records. A drifted `cid`
-records that the target changed; it does not make the reference invalid.
-Where the target is expected to change, match by `uri`: a badge award gains
-`validUntil` when a membership ends, so a response matches its award by
-`uri`, not `cid`.
+This ensures immutable, verifiable links between records: the `cid` records
+which version was referenced. Find references by `uri`, then compare `cid`s
+to detect a later edit. A response's `badgeAward.cid`, for example, is the
+version of the award the subject answered; if the award's `cid` has since
+changed, the issuer edited it, and the consumer decides whether the edit
+needs a new response (for a membership award, ending it or changing the role
+does not).
 
 ### Record Keys
 

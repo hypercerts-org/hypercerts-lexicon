@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "Recipient response to a badge award, written in the recipient's own repository. Consumers should count only a response written by the award's subject (for a record subject, the account that holds the record).",
+      "description": "Recipient response to a badge award, written in the recipient's own repository. Consumers should count only a response written by the award's subject (for a record subject, the account whose repository holds the record). If the subject wrote several responses to one award, the latest by createdAt is its answer.",
       "key": "tid",
       "record": {
         "type": "object",
@@ -13,7 +13,7 @@
           "badgeAward": {
             "type": "ref",
             "ref": "com.atproto.repo.strongRef",
-            "description": "Strong reference to the badge award being responded to. The record referenced must conform with the lexicon app.certified.badge.award. Match it to the award by uri, not cid: the issuer may edit the award (e.g. to set validUntil), which changes its cid."
+            "description": "Strong reference to the badge award being responded to. The record referenced must conform with the lexicon app.certified.badge.award. Find responses to an award by its uri. The cid is the version the subject answered: if the award's cid has since changed, the issuer edited it, and consumers decide whether the edit needs a new response. For a membership award, ending it (validUntil) or changing the role in note does not."
           },
           "response": {
             "type": "string",

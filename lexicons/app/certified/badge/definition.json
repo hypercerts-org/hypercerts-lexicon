@@ -12,7 +12,7 @@
         "properties": {
           "badgeType": {
             "type": "string",
-            "description": "Category of the badge. Use `membership` when an award's subject is a listed member of the issuing account; `affiliation` is a looser association. A membership definition and its awards are published by the same account, which lists its own DID in allowedIssuers. Consumers should accept a membership award only if its author is the definition's author and, when allowedIssuers is present, is listed in it. Values beyond the known set are permitted.",
+            "description": "Category of the badge. Use `membership` when an award's subject, an account DID, is a member of the issuing account; `affiliation` is a looser association. A membership definition and its awards are published by the same account, which lists its own DID in allowedIssuers. Consumers should accept a membership award only if its author is the definition's author and, when allowedIssuers is present (even empty), is listed in it. Values beyond the known set are permitted.",
             "knownValues": [
               "endorsement",
               "verification",
@@ -48,7 +48,7 @@
           },
           "allowedIssuers": {
             "type": "array",
-            "description": "Optional allowlist of DIDs allowed to issue this badge. If omitted, anyone may issue it. The lexicon only declares the list: consumers should ignore awards from accounts not on it.",
+            "description": "Optional allowlist of DIDs allowed to issue this badge. An omitted list means anyone may issue it; an empty list means no one may. The lexicon only declares the list: consumers should ignore awards from accounts not on it.",
             "maxLength": 100,
             "items": {
               "type": "ref",
