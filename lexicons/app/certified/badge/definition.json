@@ -12,13 +12,14 @@
         "properties": {
           "badgeType": {
             "type": "string",
-            "description": "Category of the badge. Values beyond the known set are permitted.",
+            "description": "Category of the badge. Use `membership` when an award states that its subject, an account DID, is a member of the issuing account. The account publishes the definition and its awards itself, and lists its own DID in allowedIssuers. Show a membership only once the member has accepted that award with an app.certified.badge.response. Values beyond the known set are permitted.",
             "knownValues": [
               "endorsement",
               "verification",
               "participation",
               "certification",
               "affiliation",
+              "membership",
               "recognition"
             ],
             "maxLength": 100
