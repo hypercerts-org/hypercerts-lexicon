@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "app.certified.actor.defs",
+  "description": "Read-only views of Certified accounts, shared by every service that returns them.",
+  "defs": {
+    "actorViewBasic": {
+      "type": "object",
+      "required": ["did"],
+      "description": "An account, for one-line rows and lists. A basic view is a small, read-only reference for lists and one-line rows: enough to name, picture and link the thing. It never carries the full record. Clients must ignore fields they do not know.",
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The account's DID."
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle",
+          "description": "The account's current verified handle. Omitted when the handle does not resolve back to the DID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64,
+          "description": "From the Certified profile, or the organization's legal name when the account is an organization without a profile display name."
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the avatar or organization logo, loadable directly by clients."
+        },
+        "isOrganization": {
+          "type": "boolean",
+          "description": "True when the account has an app.certified.actor.organization record. Omitted when the service does not know; clients must not read a missing value as false."
+        }
+      }
+    }
+  }
+}

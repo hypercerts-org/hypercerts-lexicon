@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "app.certified.badge.defs",
+  "description": "Read-only views of app.certified.badge records.",
+  "defs": {
+    "definitionViewBasic": {
+      "type": "object",
+      "required": ["uri", "title"],
+      "description": "A badge definition, for rows such as \"Ma Earth awarded the project the badge Ma Earth Round 3\". A basic view is a small, read-only reference for lists and one-line rows: enough to name, picture and link the thing. It never carries the full record. Clients must ignore fields they do not know.",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the record this view describes."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record version the view was built from."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "The record's title, unchanged."
+        },
+        "badgeType": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The record's badgeType, unchanged."
+        },
+        "icon": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the badge icon, loadable directly by clients."
+        }
+      }
+    }
+  }
+}

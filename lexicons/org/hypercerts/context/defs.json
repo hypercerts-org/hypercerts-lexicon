@@ -1,0 +1,40 @@
+{
+  "lexicon": 1,
+  "id": "org.hypercerts.context.defs",
+  "description": "Read-only views of org.hypercerts.context records.",
+  "defs": {
+    "attachmentViewBasic": {
+      "type": "object",
+      "required": ["uri"],
+      "description": "An attachment, shown in feeds as an update. A basic view is a small, read-only reference for lists and one-line rows: enough to name, picture and link the thing. It never carries the full record. Clients must ignore fields they do not know.",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the record this view describes."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record version the view was built from."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "The record's title, unchanged."
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300,
+          "description": "The record's shortDescription, unchanged."
+        },
+        "image": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the first image in the attachment's content, loadable directly by clients."
+        }
+      }
+    }
+  }
+}

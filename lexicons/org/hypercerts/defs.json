@@ -100,6 +100,45 @@
           "description": "Image (up to 10MB)"
         }
       }
+    },
+    "collectionViewBasic": {
+      "type": "object",
+      "required": ["uri", "title"],
+      "description": "A collection (including a project), for one-line rows and small cards. A basic view is a small, read-only reference for lists and one-line rows: enough to name, picture and link the thing. It never carries the full record. Clients must ignore fields they do not know.",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "AT-URI of the record this view describes."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record version the view was built from."
+        },
+        "collectionType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The record's type, unchanged."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 800,
+          "maxGraphemes": 80,
+          "description": "The record's title, unchanged."
+        },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300,
+          "description": "The record's shortDescription, unchanged."
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the collection's avatar, loadable directly by clients."
+        }
+      }
     }
   }
 }
