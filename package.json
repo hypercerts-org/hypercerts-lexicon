@@ -2,6 +2,7 @@
   "name": "@hypercerts-org/lexicon",
   "version": "2.1.0",
   "description": "ATProto lexicon definitions and TypeScript types for the Hypercerts protocol",
+  "homepage": "https://docs.hypercerts.org/lexicons/introduction-to-lexicons",
   "type": "module",
   "packageManager": "pnpm@12.15.0",
   "main": "./dist/records/index.js",
