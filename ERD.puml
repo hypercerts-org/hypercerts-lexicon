@@ -57,6 +57,7 @@ dataclass organization {
     longDescription?
     langs[]?
     visibility?
+    heldForClaim?
     createdAt
     !endif
 }

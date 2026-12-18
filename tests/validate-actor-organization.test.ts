@@ -138,4 +138,76 @@ describe("app.certified.actor.organization", () => {
     );
     expect(result.success).toBe(false);
   });
+
+  describe("heldForClaim", () => {
+    it("should accept heldForClaim with custodian only (self-custodied seeder)", () => {
+      const result = Organization.validateMain({
+        $type: ids.AppCertifiedActorOrganization,
+        heldForClaim: {
+          custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc",
+        },
+        createdAt: "2024-01-01T00:00:00.000Z",
+      });
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.value.heldForClaim).toEqual({
+          custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc",
+        });
+      }
+    });
+
+    it("should accept heldForClaim with did:web custodian and separate seededBy partner", () => {
+      const result = Organization.validateMain({
+        $type: ids.AppCertifiedActorOrganization,
+        visibility: "unlisted",
+        heldForClaim: {
+          custodian: "did:web:claim.hypercerts.org",
+          seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+        },
+        createdAt: "2024-01-01T00:00:00.000Z",
+      });
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.value.visibility).toBe("unlisted");
+        expect(result.value.heldForClaim).toEqual({
+          custodian: "did:web:claim.hypercerts.org",
+          seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+        });
+      }
+    });
+
+    it("should reject heldForClaim missing required custodian", () => {
+      const result = validate(
+        {
+          heldForClaim: {
+            seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+          },
+          createdAt: "2024-01-01T00:00:00.000Z",
+        },
+        ids.AppCertifiedActorOrganization,
+        "main",
+        false,
+      );
+      expect(result.success).toBe(false);
+    });
+
+    it("should reject heldForClaim with invalid DID in custodian or seededBy", () => {
+      for (const heldForClaim of [
+        { custodian: "not-a-did" },
+        { custodian: "" },
+        { custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc", seededBy: "not-a-did" },
+      ]) {
+        const result = validate(
+          {
+            heldForClaim,
+            createdAt: "2024-01-01T00:00:00.000Z",
+          },
+          ids.AppCertifiedActorOrganization,
+          "main",
+          false,
+        );
+        expect(result.success).toBe(false);
+      }
+    });
+  });
 });
