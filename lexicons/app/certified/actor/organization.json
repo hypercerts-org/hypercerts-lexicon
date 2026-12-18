@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "Extended metadata for an organization actor. Complements the base actor profile (app.certified.actor.profile), which holds the display name, description, website, avatar, and banner, with organization-specific fields such as legal name, full logo, public contact email, legal structure, reference links, and locations.",
+      "description": "Extended metadata for an organization actor. Complements the base actor profile (app.certified.actor.profile), which holds the display name, description, website, avatar, and banner, with organization-specific fields such as legal name, full logo, public contact email, legal structure, external identifiers, reference links, and locations.",
       "key": "literal:self",
       "record": {
         "type": "object",
@@ -38,6 +38,15 @@
               "maxGraphemes": 100
             },
             "maxLength": 10
+          },
+          "identifiers": {
+            "type": "array",
+            "description": "Self-declared official or external organization identifiers from public registers and standard schemes (such as charity, company, tax, and global entity registers), used to match organizations across apps and link to authoritative records. Records are public: include only public organizational identifiers, never personal identification or individual tax numbers (such as personal SSNs). Social profiles and general links belong in urls. Entries are unverified self-assertions and are not globally unique across accounts (organizations may legitimately share an identifier via fiscal sponsorship or federated chapters, or an actor may copy one): consumers must treat them as matching candidates only, never enforce global uniqueness, and never automatically merge accounts or display a verified status without independent verification (such as a trusted app.certified.badge.award). Writers should not repeat the same (scheme, id) pair.",
+            "items": {
+              "type": "ref",
+              "ref": "#organizationIdentifier"
+            },
+            "maxLength": 50
           },
           "urls": {
             "type": "array",
@@ -99,6 +108,43 @@
             "ref": "app.certified.signature.defs#list",
             "description": "Optional cryptographic signatures attesting to this record's content."
           }
+        }
+      }
+    },
+    "organizationIdentifier": {
+      "type": "object",
+      "description": "A self-declared identifier assigned to the organization by a public register or standard identifier scheme, aligned with org-id.guide, OCDS, and BODS. Writers must supply scheme using an active org-id.guide code whenever the register is listed there; if the register is not listed on org-id.guide, writers must omit scheme and provide schemeName (plus jurisdiction for national or sub-national registers). Every entry must include either scheme or schemeName (Lexicon cannot enforce conditional requirements); consumers should ignore entries whose trimmed id is empty or that lack both a non-empty scheme and a non-empty schemeName, deduplicate repeated normalized (scheme, id) pairs, and only perform exact cross-app matching on normalized (scheme, id) pairs when scheme is present.",
+      "required": ["id"],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "description": "Uppercase register scheme code from the org-id.guide codelist (https://org-id.guide/), e.g. 'US-EIN', 'NZ-CR', 'NZ-NZBN', 'GB-CHC', 'GB-COH', 'AU-ABN', 'CA-CRA_ACR', 'BR-CNPJ', 'IN-MCA', 'XI-LEI', 'XI-ROR'. Prefer active codes over retired ones (e.g. 'AU-ABN', not retired 'AU-ACNC'). Omit this field rather than inventing a custom code or placeholder when the register is not listed on org-id.guide. Trim surrounding whitespace; consumers matching on scheme should trim and ASCII-uppercase the value (e.g. treating 'nz-cr' as 'NZ-CR').",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "id": {
+          "type": "string",
+          "description": "The local identifier assigned to the organization within that scheme, trimmed of surrounding whitespace. Do not repeat the scheme prefix or supply a full URL here (e.g. 'CC12345' rather than 'NZ-CR-CC12345'; '02mhbdp94' rather than 'https://ror.org/02mhbdp94'). Follow the org-id.guide formatting guidance for the scheme, preserving significant prefixes (such as 'CC' in NZ-CR) and leading zeros (such as '04336774' in GB-COH). Consumers matching identifiers should apply scheme-aware normalization (such as case-folding and ignoring non-significant punctuation or spaces like US-EIN '12-3456789' vs '123456789' or BR-CNPJ '12.345.678/0001-95' vs '12345678000195').",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "jurisdiction": {
+          "type": "string",
+          "description": "Optional legal jurisdiction of the register (not necessarily where the organization operates): uppercase ISO 3166-1 alpha-2 country code (e.g. 'NZ', 'US', 'GB' — never 'UK') for national registers, or ISO 3166-2 subdivision code (e.g. 'US-CA', 'IN-TN', 'CA-BC') for sub-national registers. Omit for international schemes such as 'XI-LEI' or 'XI-ROR' (do not use 'XI'). Recommended when scheme is omitted; when both scheme and jurisdiction are present, scheme is authoritative and consumers should not require jurisdiction to match. Consumers comparing jurisdiction should trim and ASCII-uppercase.",
+          "minLength": 2,
+          "maxLength": 16
+        },
+        "schemeName": {
+          "type": "string",
+          "description": "Optional human-readable name of the issuing register or identifier scheme, not the organization's legal name (e.g. 'New Zealand Charities Register', 'Tamil Nadu Societies Register'). Supply this whenever scheme is omitted because the register is not listed on org-id.guide.",
+          "minLength": 1,
+          "maxLength": 1280,
+          "maxGraphemes": 128
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional URL pointing to the organization's public entry in that register (e.g. 'https://www.register.charities.govt.nz/Charity/CC12345'). Self-declared and unverified: consumers must restrict clickable links to http/https schemes and must not treat this URL as proof of registration or ownership."
         }
       }
     },
