@@ -144,14 +144,14 @@ describe("app.certified.actor.organization", () => {
       const result = Organization.validateMain({
         $type: ids.AppCertifiedActorOrganization,
         heldForClaim: {
-          custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc",
+          custodian: "did:plc:custodian",
         },
         createdAt: "2024-01-01T00:00:00.000Z",
       });
       expect(result.success).toBe(true);
       if (result.success) {
         expect(result.value.heldForClaim).toEqual({
-          custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc",
+          custodian: "did:plc:custodian",
         });
       }
     });
@@ -161,8 +161,8 @@ describe("app.certified.actor.organization", () => {
         $type: ids.AppCertifiedActorOrganization,
         visibility: "unlisted",
         heldForClaim: {
-          custodian: "did:web:claim.hypercerts.org",
-          seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+          custodian: "did:web:custodian.example",
+          seededBy: "did:plc:seeder",
         },
         createdAt: "2024-01-01T00:00:00.000Z",
       });
@@ -170,8 +170,8 @@ describe("app.certified.actor.organization", () => {
       if (result.success) {
         expect(result.value.visibility).toBe("unlisted");
         expect(result.value.heldForClaim).toEqual({
-          custodian: "did:web:claim.hypercerts.org",
-          seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+          custodian: "did:web:custodian.example",
+          seededBy: "did:plc:seeder",
         });
       }
     });
@@ -180,7 +180,7 @@ describe("app.certified.actor.organization", () => {
       const result = validate(
         {
           heldForClaim: {
-            seededBy: "did:plc:7ffezlhobzihdt3nbazysgvr",
+            seededBy: "did:plc:seeder",
           },
           createdAt: "2024-01-01T00:00:00.000Z",
         },
@@ -195,7 +195,7 @@ describe("app.certified.actor.organization", () => {
       for (const heldForClaim of [
         { custodian: "not-a-did" },
         { custodian: "" },
-        { custodian: "did:plc:2pfslyh6q2lk46xqwshjd6sc", seededBy: "not-a-did" },
+        { custodian: "did:plc:custodian", seededBy: "not-a-did" },
       ]) {
         const result = validate(
           {
