@@ -50,6 +50,7 @@ dataclass organization {
     logo?
     publicEmail?
     organizationType[]?
+    identifiers[]?
     urls[]?
     location?
     additionalLocations[]?
@@ -57,6 +58,7 @@ dataclass organization {
     longDescription?
     langs[]?
     visibility?
+    heldForClaim?
     createdAt
     !endif
 }
