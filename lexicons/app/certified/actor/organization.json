@@ -41,7 +41,7 @@
           },
           "identifiers": {
             "type": "array",
-            "description": "The organization's identifiers in public registers, such as charity, company, or tax registers. Self-declared and public: never include a personal tax number.",
+            "description": "The organization's identifiers in public registers, such as charity, company, or tax registers. Never a personal tax number.",
             "items": {
               "type": "ref",
               "ref": "#organizationIdentifier"
@@ -123,7 +123,7 @@
       "properties": {
         "scheme": {
           "type": "string",
-          "description": "The register's org-id.guide code (e.g. 'US-EIN', 'NZ-CR', 'XI-LEI'). Omit if the register is not listed there.",
+          "description": "The register's org-id.guide code (e.g. 'US-EIN', 'NZ-CR').",
           "minLength": 1,
           "maxLength": 64
         },
@@ -141,7 +141,7 @@
         },
         "schemeName": {
           "type": "string",
-          "description": "The register's name (e.g. 'Tamil Nadu Societies Register'). Set if scheme is omitted.",
+          "description": "The register's name (e.g. 'Tamil Nadu Societies Register').",
           "minLength": 1,
           "maxLength": 1280,
           "maxGraphemes": 128
