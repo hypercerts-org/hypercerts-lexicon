@@ -109,11 +109,16 @@ When both are used, the style guide recommends a **10–20:1 ratio** for `maxLen
 
 ## Organization (`app.certified.actor.organization`)
 
-| Field                         | Constraint      | maxLength | maxGraphemes | Why this constraint type                                       | Why this value                                                        |
-| ----------------------------- | --------------- | --------- | ------------ | -------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `legalName`                   | both            | 2560      | 256          | Human-readable name displayed in UI; legal names can be long   | 256 graphemes × 10:1 ratio = 2560 bytes; covers long registered names |
-| `publicEmail`                 | maxLength only  | 254       | —            | Machine-oriented address; ATProto has no `email` string format | 254 bytes; the maximum length of a valid email address (RFC 5321)     |
-| `additionalLocations` (array) | array maxLength | 1000      | —            | Array item count limit; not a string                           | Matches activity `locations`; covers enterprises with many outlets    |
+| Field                                 | Constraint      | maxLength | maxGraphemes | Why this constraint type                                                 | Why this value                                                               |
+| ------------------------------------- | --------------- | --------- | ------------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `legalName`                           | both            | 2560      | 256          | Human-readable name displayed in UI; legal names can be long             | 256 graphemes × 10:1 ratio = 2560 bytes; covers long registered names        |
+| `publicEmail`                         | maxLength only  | 254       | —            | Machine-oriented address; ATProto has no `email` string format           | 254 bytes; the maximum length of a valid email address (RFC 5321)            |
+| `additionalLocations` (array)         | array maxLength | 1000      | —            | Array item count limit; not a string                                     | Matches activity `locations`; covers enterprises with many outlets           |
+| `identifiers` (array)                 | array maxLength | 50        | —            | Array item count limit; not a string                                     | Generous cap for multi-jurisdiction organizations; prevents unbounded arrays |
+| `organizationIdentifier.scheme`       | maxLength only  | 64        | —            | Machine-oriented `org-id.guide` scheme code (minLength 1); not prose     | 64 bytes; far exceeds all `org-id.guide` codes while preventing abuse        |
+| `organizationIdentifier.id`           | maxLength only  | 128       | —            | Machine-oriented local registry identifier (minLength 1); not prose      | 128 bytes; accommodates composite local IDs (e.g. court codes, LEIs)         |
+| `organizationIdentifier.jurisdiction` | maxLength only  | 16        | —            | Machine-oriented ISO 3166-1 alpha-2 or ISO 3166-2 code (minLength 2)     | 16 bytes; ISO 3166-2 codes are at most 6 chars, with safe headroom           |
+| `organizationIdentifier.schemeName`   | both            | 1280      | 128          | Human-readable register name displayed in UI (minLength 1); multi-script | 128 graphemes × 10:1 ratio = 1280 bytes; accommodates non-Latin scripts      |
 
 ## Fields Without Length Constraints (by design)
 

@@ -39,6 +39,15 @@
             },
             "maxLength": 10
           },
+          "identifiers": {
+            "type": "array",
+            "description": "The organization's identifiers in public registers, such as charity, company, or tax registers. Never a personal tax number.",
+            "items": {
+              "type": "ref",
+              "ref": "#organizationIdentifier"
+            },
+            "maxLength": 50
+          },
           "urls": {
             "type": "array",
             "description": "Additional reference URLs, each with a display label: social media profiles, contact pages, donation links, and similar. The organization's main website belongs in app.certified.actor.profile website, not here.",
@@ -99,6 +108,43 @@
             "ref": "app.certified.signature.defs#list",
             "description": "Optional cryptographic signatures attesting to this record's content."
           }
+        }
+      }
+    },
+    "organizationIdentifier": {
+      "type": "object",
+      "description": "An identifier issued to the organization by a register. Set scheme if the register is listed on org-id.guide, otherwise schemeName.",
+      "required": ["id"],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "description": "The register's org-id.guide code (e.g. 'US-EIN', 'NZ-CR').",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "id": {
+          "type": "string",
+          "description": "The identifier as issued by the register, without the scheme or a URL (e.g. 'CC12345', not 'NZ-CR-CC12345').",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "jurisdiction": {
+          "type": "string",
+          "description": "The register's country (ISO 3166-1 alpha-2, e.g. 'NZ') or subdivision (ISO 3166-2, e.g. 'US-CA'). Omit for international registers.",
+          "minLength": 2,
+          "maxLength": 16
+        },
+        "schemeName": {
+          "type": "string",
+          "description": "The register's name (e.g. 'Tamil Nadu Societies Register').",
+          "minLength": 1,
+          "maxLength": 1280,
+          "maxGraphemes": 128
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the organization's entry in the register."
         }
       }
     },
